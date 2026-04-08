@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Whale Goes to Court | Academic Vocabulary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header span {
+            font-weight: 700;
+            color: #1f5068;
+            font-size: 0.85rem;
+        }
+        .brand-header a {
+            color: #1f5068;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .instruction strong {
+            color: #1f5068;
+        }
+
+        .notes-structure {
+            font-size: 0.8rem;
+            line-height: 1.65;
+        }
+        .notes-structure h3 {
+            font-size: 0.85rem;
+            margin: 16px 0 8px;
+            color: #1f5068;
+        }
+        .notes-structure ul {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+        .notes-structure li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .blank-input {
+            display: inline-block;
+            width: 130px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .blank-input input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .blank-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .blank-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+        .sub-bullet {
+            margin-left: 2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (The Whale Goes to Court) -->
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS VĂN THẮNG - Academic Hub</span>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook"></i> facebook.com/nvtielts</a>
+        </div>
+        <h1><i class="fas fa-whale"></i> THE WHALE GOES TO COURT</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+        <p><strong>A remarkable legal drama in the U.S.A.</strong></p>
+        <p>In 1818 a whale became the subject of a controversial court case in New York City. The case involved an old law requiring those who sold fish oil to pay a fee in order to have their barrels inspected by city officials, and certified. However, an oil merchant named Samuel Judd refused to pay the inspection fee on three barrels of oil, claiming that no inspection was necessary because it was whale oil, and whales were not fish. The state disagreed, and so a date was set for a court to decide not a point of law, but the answer to a more fundamental question: is a whale a fish?</p>
+        <p>As simple as that question may appear today, the answer was far from obvious in the early nineteenth century. Indeed, the public debate in New York sparked off by the trial was sensational. At stake was nothing less than what most regarded as the order of nature. According to the commonly accepted scheme of things, if an animal was not a beast or a bird, it was a fish, regardless of whether it breathed air or suckled its young. For as long as anyone could remember, all non-human creatures had been organised according to the categories of birds, beasts and fish. For the average person the answer seemed perfectly obvious: whales swam in the sea and therefore they were fish.</p>
+        <p>Against this traditional framework stood the new Linnaean system of classification, which sought to introduce more scientific values into the classification of living things. Barely half a century old in 1818, the Linnaean system controversially classified whales as mammals because they shared two mammalian characteristics: they were warm-blooded and breathed air.</p>
+        <p>So the trial began in December 1818. Judd’s defence lawyers chose as their star witness one of New York’s most prominent figures, the congressman Samuel Mitchell. Referred to as a ‘living encyclopaedia’ and a ‘walking library’, Mitchell was a renowned natural history lecturer at the College of Physicians and Surgeons who liked to dare his students to test his knowledge of the natural world. ‘Show me the fin, and I will name the fish,’ he boasted. Scientifically, it was an open-and-shut case, and Judd’s defence lawyers believed they only had to do one simple thing to win the trial: insist that it be decided by biology alone. Mitchell seemed fully qualified for this role.</p>
+        <p>But this is where the case becomes interesting, and is the reason why the trial of the whale is not some dusty nineteenth-century obscurity. For rather than debate Mitchell on his area of expertise, lawyers for the New York City fish-oil inspectors chose a different tack. Lead counsel William Sampson turned the trial into a contest between scientific learning and common sense, by asking plain-spoken whalers to make their case before the jury.</p>
+        <p>The crux of Sampson’s case was the trial’s implication with regard to humans, should Judd be found not guilty. Sampson told jury members that if they accepted Mitchell’s testimony on whales, they were obliged to accept a lower place for their own kind in the natural order. As a result, Mitchell’s day in court did not go smoothly, not least because he was forced to acknowledge serious disputes among his peers regarding exactly how to classify biological organisms. Sampson then took aim at Mitchell himself and what he represented: privileged aristocrats from the scientific community who had lost touch with reality. The smooth-talking Sampson then claimed Mitchill’s beliefs had their origin in Europe – something he rightly judged would infuriate the citizens of always-independent New York. This revolutionary new thinking, Sampson argued, was something that honest working New Yorkers could do without. No longer was this a case about barrels of oil, but the proper place of scientific knowledge in the U.S.A.</p>
+        <p>Ultimately, what won the case for Samuel Judd were not Mitchill’s scientific arguments, but testimony from a different sphere altogether. In New York’s markets, the merchants implicitly understood that whale oil and fish oil were not the same: whale oil could be used as a fuel for lamps because it could be burned without giving off smoke; fish oil, on the other hand, was nasty, impure stuff used primarily in tanning leather. In the end it was this testimony that led to Judd’s victory.</p>
+        <p>The trial of the whale still has relevance today, when the court of public opinion remains easily swayed by sceptics. The 1818 trial was really about this question: who gets to decide on the place of the natural world in the human world – scientific experts or public opinion? Whether the issue today is the effects of human activity on the climate of this planet, or one of many other contemporary topics, the legacy of Judd’s case continues to be of relevance.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ (True/False/NG + Notes Completion) -->
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- CORRECT ANSWERS ----------
+    const correctAnswers = {
+        // True/False/Not Given (Questions 1-7)
+        q1: "FALSE",
+        q2: "TRUE",
+        q3: "NOT GIVEN",
+        q4: "TRUE",
+        q5: "TRUE",
+        q6: "NOT GIVEN",
+        q7: "FALSE",
+        // Notes completion (Questions 8-13)
+        q8: "lecturer",
+        q9: "whalers",
+        q10: "Europe",
+        q11: "merchants",
+        q12: "fuel",
+        q13: "climate"
+    };
+
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"",
+        q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    // Helper: check if note answer matches (case-insensitive trim)
+    function isNoteCorrect(qid, userVal) {
+        if (!userVal) return false;
+        return userVal.trim().toLowerCase() === correctAnswers[qid].toLowerCase();
+    }
+
+    function isAnswerCorrect(qId, userVal) {
+        if (qId.startsWith('q') && parseInt(qId.slice(1)) >= 8) {
+            return isNoteCorrect(qId, userVal);
+        } else {
+            return userVal === correctAnswers[qId];
+        }
+    }
+
+    function getExplanation(qNum, type, userVal, correctVal) {
+        const explanations = {
+            1: "Paragraph 1: 'The case involved an old law' – the law was not introduced in 1818, it already existed. → FALSE",
+            2: "Paragraph 1: Judd 'refused to pay the inspection fee ... claiming that no inspection was necessary because it was whale oil, and whales were not fish.' → TRUE",
+            3: "No information about any previous trouble with city officials. → NOT GIVEN",
+            4: "Paragraph 2: 'the public debate in New York sparked off by the trial was sensational' → many New Yorkers were interested. → TRUE",
+            5: "Paragraph 2: 'all non-human creatures had been organised according to the categories of birds, beasts and fish' → three groups. → TRUE",
+            6: "The passage says ordinary people thought whales were fish, but never claims they considered fish the lowest form of life. → NOT GIVEN",
+            7: "Paragraph 3: 'Linnaean system controversially classified whales as mammals' – they were included, not excluded. → FALSE",
+            8: "Paragraph 4: 'Mitchell was a renowned natural history lecturer' → answer: lecturer",
+            9: "Paragraph 5: 'asking plain-spoken whalers to make their case before the jury' → whalers",
+            10: "Paragraph 6: 'claimed Mitchill’s beliefs had their origin in Europe' → Europe",
+            11: "Paragraph 7: 'In New York’s markets, the merchants implicitly understood... testimony that led to Judd’s victory' → merchants",
+            12: "Paragraph 7: 'whale oil could be used as a fuel for lamps because it could be burned without giving off smoke' → fuel",
+            13: "Last paragraph: 'the effects of human activity on the climate of this planet' → climate"
+        };
+        return explanations[qNum] || "Refer to the passage.";
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // True/False/Not Given section (Questions 1-7)
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 1–7</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in the reading passage?<br><br>
+                In boxes <strong>1-7</strong> on your answer sheet, write<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+        
+        const statements = {
+            1: "An inspection fee on fish oil was introduced in New York in 1818.",
+            2: "Samuel Judd argued that the inspection fee should exclude whale oil.",
+            3: "Judd had been in trouble with city officials before the inspection fee disagreement.",
+            4: "Many New Yorkers were interested in the court case at the time.",
+            5: "Traditionally, non-human creatures had been classified in one of three groups.",
+            6: "Generally speaking, ordinary people thought fish were the lowest form of life.",
+            7: "Whales were excluded from the Linnaean system in 1818."
+        };
+        
+        for (let i = 1; i <= 7; i++) {
+            const saved = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${statements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${saved === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${saved === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${saved === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+        
+        // Notes Completion section (Questions 8-13)
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 8–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br><br>
+                Write your answers in boxes <strong>8-13</strong> on your answer sheet.
+            </div>
+            <div class="notes-structure">
+                <h3>The Trial of December 1818</h3>
+                <h3>The Personalities</h3>
+                <ul>
+                    <li>• Samuel Mitchill worked as a congressman and a <span class="blank-input"><input type="text" id="inp-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span></li>
+                    <li>• The defence wanted Mitchill to present the biology of the case.</li>
+                    <li>• William Sampson called <span class="blank-input"><input type="text" id="inp-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span> as witnesses in order to appeal to the common sense of the jury.</li>
+                </ul>
+                <h3>The Arguments</h3>
+                <ul>
+                    <li>• Sampson’s case was based on the consequences for humans if Judd won.</li>
+                    <li>• Mitchill admitted that scientists had disputes about classification.</li>
+                    <li>• New Yorkers disliked Mitchill because his ideas came from <span class="blank-input"><input type="text" id="inp-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span>.</li>
+                </ul>
+                <h3>Conclusions</h3>
+                <ul>
+                    <li>• In the end it was statements from local <span class="blank-input"><input type="text" id="inp-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span>, not Mitchill’s testimony, which helped Judd win.</li>
+                    <li>• Whale oil made a good <span class="blank-input"><input type="text" id="inp-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span> because it was clean.</li>
+                    <li>• Judd’s case is relevant today, e.g. in the debate about Earth’s <span class="blank-input"><input type="text" id="inp-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span>.</li>
+                </ul>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+        
+        container.innerHTML = tfHtml + notesHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        if (!submitted) {
+            // Bind note inputs
+            for (let i = 8; i <= 13; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // Bind TF radio buttons
+            for (let i = 1; i <= 7; i++) {
+                document.querySelectorAll(`input[name="tf${i}"]`).forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        
+        // Score TF (1-7)
+        for (let i = 1; i <= 7; i++) {
+            if (userAnswers[`q${i}`] === correctAnswers[`q${i}`]) score++;
+        }
+        // Score notes (8-13)
+        for (let i = 8; i <= 13; i++) {
+            if (isNoteCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        
+        // Show explanations for TF questions
+        for (let i = 1; i <= 7; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "not selected";
+                const correct = correctAnswers[`q${i}`];
+                const isCor = (userVal === correct);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct answer: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, 'tf', userVal, correct)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Show explanations for notes
+        let notesExpl = `<strong>📝 Notes (8-13) results:</strong><br>`;
+        for (let i = 8; i <= 13; i++) {
+            const userVal = userAnswers[`q${i}`] || "(blank)";
+            const correct = correctAnswers[`q${i}`];
+            const ok = isNoteCorrect(`q${i}`, userAnswers[`q${i}`]);
+            notesExpl += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Correct answer: ${correct})</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i, 'notes', userVal, correct)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        
+        // Disable all inputs
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+    
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"",
+            q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
